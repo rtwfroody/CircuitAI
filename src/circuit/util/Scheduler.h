@@ -165,7 +165,7 @@ private:
 	 *
 	 * The job owns everything the main thread made for it (tasks, callbacks,
 	 * the path query), so all of it is destroyed on the main thread at apply;
-	 * the threads drop their reference before marking the job done.
+	 * the threads drop their reference as they mark the job done.
 	 */
 	struct SJob {
 		int dueFrame;

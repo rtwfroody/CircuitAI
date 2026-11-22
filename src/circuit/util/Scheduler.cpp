@@ -103,6 +103,19 @@ void CScheduler::Release()
 
 	barrier.Wait([this]() { return !isWorkProcess && (numPathProcess == 0); });
 
+	// A thread may still hold a job it popped before RemoveAllIf; the last
+	// reference must be dropped here, on the main thread.
+	{
+		std::unique_lock<spring::mutex> lock(jobMutex);
+		jobCond.wait(lock, [this]() {
+			for (const std::shared_ptr<SJob>& job : jobs) {
+				if (!job->isDone && (job.use_count() > 1)) {
+					return false;
+				}
+			}
+			return true;
+		});
+	}
 	jobs.clear();  // circuitsync: released, never applied
 }
 
@@ -231,9 +244,9 @@ void CScheduler::ApplyDueJobs(int frame)
 void CScheduler::FinishJob(std::shared_ptr<SJob>&& job)
 {
 	{
-		// The thread's reference goes under the lock, before isDone: the main
-		// thread sees isDone only after it, so the main thread's reference is
-		// the last and the job (closures, query) is destroyed there.
+		// The thread's reference goes under the lock, together with isDone: the
+		// main thread sees isDone only after it, so the main thread's reference
+		// is the last and the job (closures, query) is destroyed there.
 		std::lock_guard<spring::mutex> lock(jobMutex);
 		job->isDone = true;
 		job = nullptr;
@@ -243,6 +256,9 @@ void CScheduler::FinishJob(std::shared_ptr<SJob>&& job)
 
 void CScheduler::RunParallelTask(const std::shared_ptr<CGameTask>& task, const std::shared_ptr<CGameTask>& onComplete)
 {
+	if (!isRunning) {
+		return;
+	}
 	StartThreads();
 	std::shared_ptr<SJob> job = NewJob();
 	job->task = task;
@@ -252,6 +268,9 @@ void CScheduler::RunParallelTask(const std::shared_ptr<CGameTask>& task, const s
 
 void CScheduler::RunPathTask(const std::shared_ptr<IPathQuery>& query, PathFunc&& task, PathedFunc&& onComplete)
 {
+	if (!isRunning) {
+		return;
+	}
 	StartThreads();
 	std::shared_ptr<SJob> job = NewJob();
 	job->query = query;
