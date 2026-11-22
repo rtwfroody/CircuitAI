@@ -171,9 +171,8 @@ void CScheduler::ProcessTasks(int frame)
 	}
 
 	// circuitsync: apply every parallel and path job due by this frame, in
-	// submission order, waiting for any not done yet. Stock applied at most one
-	// parallel result per frame, path results only on frames without one, and
-	// each whenever its thread happened to finish.
+	// submission order, waiting for any not done yet, so no result depends on
+	// when its thread happened to finish.
 	ApplyDueJobs(frame);
 
 	// Update task queues
@@ -230,7 +229,7 @@ void CScheduler::ApplyDueJobs(int frame)
 	jobs.erase(jobs.begin(), jobs.begin() + numDue);
 	for (std::shared_ptr<SJob>& job : due) {
 		if (job->query != nullptr) {
-			// Stock skipped a query nobody holds any more; ours is the job's reference.
+			// A query nobody but the job holds any more is skipped.
 			if ((job->onPathed != nullptr) && (job->query.use_count() > 1)) {
 				job->onPathed(job->query);
 			}

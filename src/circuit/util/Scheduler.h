@@ -174,8 +174,7 @@ private:
 		std::shared_ptr<CGameTask> task;
 		std::shared_ptr<CGameTask> onComplete;
 		// path job: query is held here so that the main thread destroys it;
-		// "anyone else still holds it" (use_count() > 1) is what the stock
-		// weak_ptr test meant
+		// it is still wanted only while someone else holds it (use_count() > 1)
 		std::shared_ptr<IPathQuery> query;
 		PathFunc pathTask;
 		PathedFunc onPathed;
