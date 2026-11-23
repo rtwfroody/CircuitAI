@@ -49,8 +49,8 @@ void CEncloseCircle::MakeCircle(const std::vector<AIFloat3>& points)
 		}
 		// Randomize order
 		// TODO: Read why shuffle??
-		// circuitsync: seeded from the game's srand(random_seed) stream, not
-		// std::random_device, so the shuffle is the same in every run of a seed
+		// circuitsync: seeded from the game's srand(random_seed) stream, so the
+		// shuffle is the same in every run of a seed
 		std::mt19937 g(rand());
 		std::shuffle(shuffled.begin(), shuffled.end(), g);
 

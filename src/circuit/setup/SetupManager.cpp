@@ -32,6 +32,7 @@
 
 #include <regex>
 #include <random>
+#include <cstdlib>
 
 namespace circuit {
 
@@ -189,8 +190,8 @@ void CSetupManager::PickStartPos(StartPosType type)
 					c.distDivIncome = center.distance(cl.position) / income;
 					validClusters.push_back(std::make_pair(kv.first, c));
 				}
-				// circuitsync: seeded from the game's srand(random_seed) stream, not
-				// std::random_device, so the start pick is the same in every run of a seed
+				// circuitsync: seeded from the game's srand(random_seed) stream, so the
+				// start pick is the same in every run of a seed
 				std::mt19937 g(rand());
 				std::shuffle(validClusters.begin(), validClusters.end(), g);
 
