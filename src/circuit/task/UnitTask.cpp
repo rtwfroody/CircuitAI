@@ -122,8 +122,12 @@ bool IUnitTask::IsQueryAlive(const IPathQuery* query) const
 	if (isDead) {
 		return false;
 	}
-	const auto it = pathQueries.find(query->GetUnit());
-	return (it != pathQueries.end()) && (it->second->GetId() == query->GetId());
+	for (const auto& kv : pathQueries) {
+		if (kv.second->GetId() == query->GetId()) {
+			return true;
+		}
+	}
+	return false;
 }
 
 #define SERIALIZE(stream, func)	\
