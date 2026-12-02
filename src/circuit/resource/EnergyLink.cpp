@@ -38,7 +38,7 @@ void CEnergyLink::AddPylon(ICoreUnit::Id unitId, const AIFloat3& pos, float rang
 		return;
 	}
 
-	SPylon* pylon0 = new SPylon(pos, range);
+	SPylon* pylon0 = new SPylon(unitId, pos, range);
 
 	for (auto& kv : pylons) {
 		SPylon* pylon1 = kv.second;

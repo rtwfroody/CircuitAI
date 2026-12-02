@@ -10,6 +10,7 @@
 
 #include "resource/GridLink.h"
 #include "unit/CoreUnit.h"
+#include "util/Defines.h"
 
 #include <map>
 #include <set>
@@ -21,11 +22,13 @@ namespace circuit {
 class CEnergyLink: public IGridLink {
 public:
 	struct SPylon {
-		SPylon() : pos(-RgtVector), range(0.f) {}
-		SPylon(const springai::AIFloat3& p, float r) : pos(p), range(r) {}
+		SPylon() : id(-1), pos(-RgtVector), range(0.f) {}
+		SPylon(int i, const springai::AIFloat3& p, float r) : id(i), pos(p), range(r) {}
+		int GetId() const { return id; }
+		int id;  // unit id; negative for the link's ends
 		springai::AIFloat3 pos;
 		float range;
-		std::set<SPylon*> neighbors;
+		std::set<SPylon*, cmp_id> neighbors;
 	};
 	using Pylons = std::map<ICoreUnit::Id, SPylon*>;
 
@@ -48,7 +51,7 @@ public:
 private:
 	struct SVertex {
 		SVertex(int index, const springai::AIFloat3& pos)
-			: index(index), pylon(pos, 0.f), head(&pylon)
+			: index(index), pylon(-1 - index, pos, 0.f), head(&pylon)
 		{}
 		int index;
 		SPylon pylon;
