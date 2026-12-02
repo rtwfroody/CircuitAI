@@ -31,6 +31,7 @@ using namespace springai;
 
 CEnemyManager::CEnemyManager(CCircuitAI* circuit)
 		: circuit(circuit)
+		, lastFakeId(0)
 		, enemyIterator(0)
 		, pGroupData(&groupData0)
 		, enemyGroups(groupData0.enemyGroups)
@@ -279,7 +280,7 @@ CEnemyUnit* CEnemyManager::RegisterEnemyUnit(Unit* e)
 
 CEnemyFake* CEnemyManager::RegisterEnemyFake(CCircuitDef* cdef, const AIFloat3& pos, int timeout)
 {
-	CEnemyFake* data = new CEnemyFake(cdef, pos, timeout);
+	CEnemyFake* data = new CEnemyFake(cdef, pos, timeout, ++lastFakeId);
 	enemyFakes.insert(data);
 	return data;
 }

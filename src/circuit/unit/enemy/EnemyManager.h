@@ -22,7 +22,12 @@ struct STerrainMapArea;
 class CEnemyManager {
 public:
 	using EnemyUnits = std::unordered_map<ICoreUnit::Id, CEnemyUnit*>;
-	using EnemyFakes = std::set<CEnemyFake*>;
+	struct SFakeLess {
+		bool operator()(const CEnemyFake* a, const CEnemyFake* b) const {
+			return a->GetFakeId() < b->GetFakeId();
+		}
+	};
+	using EnemyFakes = std::set<CEnemyFake*, SFakeLess>;
 	struct SEnemyGroup {
 		SEnemyGroup(const springai::AIFloat3& p) : pos(p), cost(0.f), threat(0.f) {
 			roleCosts.fill(0.f);
@@ -110,6 +115,7 @@ private:
 
 	EnemyUnits enemyUnits;  // owner
 	EnemyFakes enemyFakes;  // owner
+	int lastFakeId;
 
 	std::vector<CEnemyUnit*> enemyUpdates;
 	unsigned int enemyIterator;

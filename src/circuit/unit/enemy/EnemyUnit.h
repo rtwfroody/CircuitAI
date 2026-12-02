@@ -221,13 +221,15 @@ class CEnemyFake: public CEnemyUnit {
 public:
 	CEnemyFake(const CEnemyInfo& that) = delete;
 	CEnemyFake& operator=(const CEnemyFake&) = delete;
-	CEnemyFake(CCircuitDef* cdef, const springai::AIFloat3& pos, int timeout);
+	CEnemyFake(CCircuitDef* cdef, const springai::AIFloat3& pos, int timeout, int fakeId);
 	virtual ~CEnemyFake();
 
 	int GetTimeout() const { return timeout; }
+	int GetFakeId() const { return fakeId; }
 
 private:
 	int timeout;
+	int fakeId;  // creation order; the unit id of every fake is -1
 };
 
 } // namespace circuit

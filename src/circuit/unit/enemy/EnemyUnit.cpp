@@ -153,9 +153,10 @@ void CEnemyInfo::UnbindTask(IFighterTask* task)
 	tasks.erase(task);
 }
 
-CEnemyFake::CEnemyFake(CCircuitDef* cdef, const AIFloat3& pos, int timeout)
+CEnemyFake::CEnemyFake(CCircuitDef* cdef, const AIFloat3& pos, int timeout, int fakeId)
 		: CEnemyUnit(cdef, pos)
 		, timeout(timeout)
+		, fakeId(fakeId)
 {
 }
 
