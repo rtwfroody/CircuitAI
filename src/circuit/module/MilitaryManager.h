@@ -75,7 +75,7 @@ public:
 	bool DelGuardTask(CCircuitUnit* unit);
 	IFighterTask* GetGuardTask(CCircuitUnit* unit) const;
 
-	const std::set<CCircuitUnit*>& GetRoleUnits(CCircuitDef::RoleT type) const {
+	const std::set<CCircuitUnit*, cmp_id>& GetRoleUnits(CCircuitDef::RoleT type) const {
 		return roleInfos[type].units;
 	}
 	void AddResponse(CCircuitUnit* unit);
@@ -141,7 +141,7 @@ private:
 		float cost;
 		float maxPerc;
 		float factor;
-		std::set<CCircuitUnit*> units;
+		std::set<CCircuitUnit*, cmp_id> units;
 		struct SVsInfo {
 			SVsInfo(CCircuitDef::RoleT t, float r, float i) : role(t), ratio(r), importance(i) {}
 			CCircuitDef::RoleT role;
@@ -152,10 +152,10 @@ private:
 	};
 	std::vector<SRoleInfo> roleInfos;
 
-	std::set<CCircuitUnit*> army;
+	std::set<CCircuitUnit*, cmp_id> army;
 	float armyCost;
 
-	std::map<CCircuitUnit*, IFighterTask*> guardTasks;
+	std::map<CCircuitUnit*, IFighterTask*, cmp_id> guardTasks;
 
 	struct SRaidQuota {
 		float min;

@@ -1176,6 +1176,11 @@ void CEconomyManager::AddMorphee(CCircuitUnit* unit)
 	}
 }
 
+void CEconomyManager::RemoveMorphee(CCircuitUnit* unit)
+{
+	morphees.erase(unit);
+}
+
 void CEconomyManager::UpdateMorph()
 {
 	SCOPED_TIME(circuit, __PRETTY_FUNCTION__);

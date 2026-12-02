@@ -29,7 +29,7 @@ public:
 	virtual void OnUnitDestroyed(CCircuitUnit* unit, CEnemyInfo* attacker) override;
 
 private:
-	std::set<CCircuitUnit*> updateUnits;
+	std::set<CCircuitUnit*, cmp_id> updateUnits;
 	unsigned int updateSlice;
 };
 

@@ -81,7 +81,7 @@ void ISquadTask::RemoveAssignee(CCircuitUnit* unit)
 
 void ISquadTask::Merge(ISquadTask* task)
 {
-	const std::set<CCircuitUnit*>& rookies = task->GetAssignees();
+	const std::set<CCircuitUnit*, cmp_id>& rookies = task->GetAssignees();
 	IAction::State state = leader->GetTravelAct()->GetState();
 	const std::shared_ptr<PathInfo>& lPath = leader->GetTravelAct()->GetPath();
 	for (CCircuitUnit* unit : rookies) {
@@ -94,7 +94,7 @@ void ISquadTask::Merge(ISquadTask* task)
 	}
 	units.insert(rookies.begin(), rookies.end());
 	attackPower += task->GetAttackPower();
-	const std::set<CCircuitUnit*>& sh = task->GetShields();
+	const std::set<CCircuitUnit*, cmp_id>& sh = task->GetShields();
 	shields.insert(sh.begin(), sh.end());
 
 	FindLeader(rookies.begin(), rookies.end());

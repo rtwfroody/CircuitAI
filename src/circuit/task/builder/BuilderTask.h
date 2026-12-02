@@ -140,7 +140,7 @@ protected:
 
 	decltype(units)::const_iterator unitIt;  // update iterator
 
-	std::set<CCircuitUnit*> traveled;
+	std::set<CCircuitUnit*, cmp_id> traveled;
 
 #ifdef DEBUG_VIS
 	virtual void Log() override;

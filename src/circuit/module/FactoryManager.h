@@ -99,7 +99,7 @@ private:
 	Handlers1 idleHandler;
 	EHandlers destroyedHandler;
 
-	std::map<CAllyUnit*, IBuilderTask*> unfinishedUnits;
+	std::map<CAllyUnit*, IBuilderTask*, cmp_id> unfinishedUnits;
 	std::vector<CRecruitTask*> factoryTasks;  // order matters
 	std::vector<IUnitTask*> updateTasks;  // owner
 	unsigned int updateIterator;
@@ -107,25 +107,25 @@ private:
 
 	CCircuitDef* airpadDef;
 	CCircuitDef* assistDef;
-	std::map<CCircuitUnit*, std::set<CCircuitUnit*>> assists;  // nano 1:n factory
+	std::map<CCircuitUnit*, std::set<CCircuitUnit*, cmp_id>, cmp_id> assists;  // nano 1:n factory
 	std::vector<springai::AIFloat3> havens;  // position behind factory
 	std::map<ICoreUnit::Id, IBuilderTask*> repairedUnits;
 
 	CFactoryData* factoryData;
 	struct SFactory {
-		SFactory(CCircuitUnit* u, const std::set<CCircuitUnit*>& n, unsigned int w, CCircuitDef* b)
+		SFactory(CCircuitUnit* u, const std::set<CCircuitUnit*, cmp_id>& n, unsigned int w, CCircuitDef* b)
 			: unit(u)
 			, nanos(n)
 			, weight(w)
 			, builder(b)
 		{}
 		CCircuitUnit* unit;
-		std::set<CCircuitUnit*> nanos;
+		std::set<CCircuitUnit*, cmp_id> nanos;
 		unsigned int weight;
 		CCircuitDef* builder;
 	};
 	std::vector<SFactory> factories;  // facory 1:n nano
-	std::set<CCircuitUnit*> validAir;
+	std::set<CCircuitUnit*, cmp_id> validAir;
 
 	struct SFactoryDef {
 		using Tiers = std::map<unsigned, std::vector<float>>;

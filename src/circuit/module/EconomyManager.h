@@ -94,7 +94,7 @@ public:
 	IBuilderTask* UpdatePylonTasks();
 
 	void AddMorphee(CCircuitUnit* unit);
-	void RemoveMorphee(CCircuitUnit* unit) { morphees.erase(unit); }
+	void RemoveMorphee(CCircuitUnit* unit);
 	void UpdateMorph();
 
 	void OpenStrategy(const CCircuitDef* facDef, const springai::AIFloat3& pos);
@@ -199,7 +199,7 @@ private:
 	float energyUse;
 
 	std::shared_ptr<CGameTask> morph;
-	std::set<CCircuitUnit*> morphees;
+	std::set<CCircuitUnit*, cmp_id> morphees;
 };
 
 } // namespace circuit

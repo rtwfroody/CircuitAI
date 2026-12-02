@@ -11,6 +11,7 @@
 #include "Sim/Misc/GlobalConstants.h"
 #include "AIFloat3.h"
 
+#include <functional>
 #include <vector>
 #include <string.h>
 
@@ -66,6 +67,21 @@ struct PathInfo {
 struct cmp_str {
 	bool operator()(char const* a, char const* b) const {
 		return strcmp(a, b) < 0;
+	}
+};
+
+// Orders pointers by the objects' ids. Heap addresses differ in every run, so a
+// container ordered by address iterates in a different order each time; ids do
+// not. nullptr comes first; distinct objects with the same id keep address
+// order, so they never merge. Every non-null pointer compared must point to a
+// live object.
+struct cmp_id {
+	template<typename T>
+	bool operator()(const T* a, const T* b) const {
+		if ((a == nullptr) || (b == nullptr)) {
+			return (a == nullptr) && (b != nullptr);
+		}
+		return (a->GetId() != b->GetId()) ? (a->GetId() < b->GetId()) : std::less<const void*>()(a, b);
 	}
 };
 

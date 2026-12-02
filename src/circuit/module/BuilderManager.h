@@ -162,17 +162,17 @@ private:
 	EHandlers damagedHandler;
 	EHandlers destroyedHandler;
 
-	std::map<CAllyUnit*, IBuilderTask*> unfinishedUnits;
+	std::map<CAllyUnit*, IBuilderTask*, cmp_id> unfinishedUnits;
 	std::map<ICoreUnit::Id, CBRepairTask*> repairedUnits;
-	std::map<CAllyUnit*, CBReclaimTask*> reclaimedUnits;
+	std::map<CAllyUnit*, CBReclaimTask*, cmp_id> reclaimedUnits;
 	std::vector<std::set<IBuilderTask*>> buildTasks;  // UnitDef based tasks
 	unsigned int buildTasksCount;
 	float buildPower;
 	std::vector<IUnitTask*> buildUpdates;  // owner
 	unsigned int buildIterator;
 
-	std::set<CCircuitUnit*> workers;
-	std::map<CCircuitUnit*, std::shared_ptr<IPathQuery>> costQueries;  // IPathQuery owner
+	std::set<CCircuitUnit*, cmp_id> workers;
+	std::map<CCircuitUnit*, std::shared_ptr<IPathQuery>, cmp_id> costQueries;  // IPathQuery owner
 
 	CCircuitDef* terraDef;
 	std::unordered_map<IBuilderTask::BT, std::unordered_map<CCircuitDef*, SBuildChain*>> buildChains;  // owner

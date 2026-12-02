@@ -41,7 +41,7 @@ public:
 	CEnemyInfo* GetTarget() const { return target; }
 	void ClearTarget() { target = nullptr; }  // Only for ~CEnemyUnit
 
-	const std::set<CCircuitUnit*>& GetShields() const { return shields; }
+	const std::set<CCircuitUnit*, cmp_id>& GetShields() const { return shields; }
 
 protected:
 	void SetTarget(CEnemyInfo* enemy);
@@ -56,8 +56,8 @@ protected:
 	// NOTE: Never assign directly, use SetTarget() to avoid access to a dead target
 	CEnemyInfo* target;
 
-	std::set<CCircuitUnit*> cowards;
-	std::set<CCircuitUnit*> shields;
+	std::set<CCircuitUnit*, cmp_id> cowards;
+	std::set<CCircuitUnit*, cmp_id> shields;
 
 	static F3Vec urgentPositions;  // NOTE: micro-opt
 	static F3Vec enemyPositions;  // NOTE: micro-opt

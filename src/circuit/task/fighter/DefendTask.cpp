@@ -191,14 +191,14 @@ void CDefendTask::Update()
 
 void CDefendTask::Merge(ISquadTask* task)
 {
-	const std::set<CCircuitUnit*>& rookies = task->GetAssignees();
+	const std::set<CCircuitUnit*, cmp_id>& rookies = task->GetAssignees();
 	for (CCircuitUnit* unit : rookies) {
 		unit->SetTask(this);
 	}
 	units.insert(rookies.begin(), rookies.end());
 	maxPower = std::max(maxPower, static_cast<CDefendTask*>(task)->GetMaxPower());
 	attackPower += task->GetAttackPower();
-	const std::set<CCircuitUnit*>& sh = task->GetShields();
+	const std::set<CCircuitUnit*, cmp_id>& sh = task->GetShields();
 	shields.insert(sh.begin(), sh.end());
 }
 

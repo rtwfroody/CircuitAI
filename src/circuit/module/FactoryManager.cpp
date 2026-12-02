@@ -118,7 +118,7 @@ CFactoryManager::CFactoryManager(CCircuitAI* circuit)
 		// check factory nano belongs to
 		const float radius = unit->GetCircuitDef()->GetBuildDistance();
 		const float sqRadius = SQUARE(radius);
-		std::set<CCircuitUnit*>& facs = assists[unit];
+		std::set<CCircuitUnit*, cmp_id>& facs = assists[unit];
 		for (SFactory& fac : factories) {
 			if (assPos.SqDistance2D(fac.unit->GetPos(frame)) >= sqRadius) {
 				continue;
@@ -1022,7 +1022,7 @@ void CFactoryManager::EnableFactory(CCircuitUnit* unit)
 	factoryPower += unit->GetBuildSpeed();
 
 	// check nanos around
-	std::set<CCircuitUnit*> nanos;
+	std::set<CCircuitUnit*, cmp_id> nanos;
 	float radius = assistDef->GetBuildDistance();
 	const AIFloat3& pos = unit->GetPos(circuit->GetLastFrame());
 	COOAICallback* clb = circuit->GetCallback();
@@ -1040,7 +1040,7 @@ void CFactoryManager::EnableFactory(CCircuitUnit* unit)
 			if (ass != nullptr) {
 				nanos.insert(ass);
 
-				std::set<CCircuitUnit*>& facs = assists[ass];
+				std::set<CCircuitUnit*, cmp_id>& facs = assists[ass];
 				if (facs.empty()) {
 					factoryPower += ass->GetBuildSpeed();
 				}
@@ -1127,7 +1127,7 @@ void CFactoryManager::DisableFactory(CCircuitUnit* unit)
 			continue;
 		}
 		for (CCircuitUnit* ass : it->nanos) {
-			std::set<CCircuitUnit*>& facs = assists[ass];
+			std::set<CCircuitUnit*, cmp_id>& facs = assists[ass];
 			facs.erase(unit);
 			if (facs.empty()) {
 				factoryPower -= ass->GetBuildSpeed();

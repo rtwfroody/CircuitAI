@@ -183,7 +183,7 @@ private:
 	std::vector<CCircuitUnit*> actionUnits;
 	unsigned int actionIterator;
 
-	std::set<CCircuitUnit*> garbage;
+	std::set<CCircuitUnit*, cmp_id> garbage;
 // ---- Units ---- END
 
 // ---- AIOptions.lua ---- BEGIN

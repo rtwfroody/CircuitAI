@@ -9,6 +9,7 @@
 #define SRC_CIRCUIT_TASK_UNITTASK_H_
 
 #include "script/RefCounter.h"
+#include "util/Defines.h"
 
 #include "AIFloat3.h"
 
@@ -62,7 +63,7 @@ public:
 	virtual void OnTravelEnd(CCircuitUnit* unit);
 	virtual void OnRearmStart(CCircuitUnit* unit);
 
-	const std::set<CCircuitUnit*>& GetAssignees() const { return units; }
+	const std::set<CCircuitUnit*, cmp_id>& GetAssignees() const { return units; }
 	Priority GetPriority() const { return priority; }
 	Type GetType() const { return type; }
 	ITaskManager* GetManager() const { return manager; }
@@ -85,11 +86,11 @@ protected:
 	virtual void Save(std::ostream& os) const;
 
 	ITaskManager* manager;
-	std::set<CCircuitUnit*> units;
+	std::set<CCircuitUnit*, cmp_id> units;
 	Priority priority;
 	Type type;
 	State state;
-	std::map<CCircuitUnit*, std::shared_ptr<IPathQuery>> pathQueries;  // IPathQuery owner
+	std::map<CCircuitUnit*, std::shared_ptr<IPathQuery>, cmp_id> pathQueries;  // IPathQuery owner
 
 	int lastTouched;
 	int timeout;
