@@ -13,7 +13,7 @@
 #include "terrain/TerrainData.h"
 #include "util/MaskHandler.h"
 
-#include <unordered_set>
+#include <map>
 
 namespace circuit {
 
@@ -21,7 +21,7 @@ class CCircuitAI;
 
 class CGameAttribute {
 public:
-	using Circuits = std::unordered_set<CCircuitAI*>;
+	using Circuits = std::map<int, CCircuitAI*>;  // skirmish AI id: AI
 
 	CGameAttribute();
 	virtual ~CGameAttribute();
@@ -31,8 +31,8 @@ public:
 
 	void SetGameEnd(bool value);
 	bool IsGameEnd() const { return isGameEnd; }
-	void RegisterAI(CCircuitAI* circuit) { circuits.insert(circuit); }
-	void UnregisterAI(CCircuitAI* circuit) { circuits.erase(circuit); }
+	void RegisterAI(CCircuitAI* circuit);
+	void UnregisterAI(CCircuitAI* circuit);
 
 	const Circuits& GetCircuits() const { return circuits; }
 	CSetupData& GetSetupData() { return setupData; }

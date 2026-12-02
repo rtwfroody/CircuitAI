@@ -636,7 +636,8 @@ AIFloat3 CTerrainData::CorrectPosition(const AIFloat3& pos, const AIFloat3& dir,
 
 void CTerrainData::DelegateAuthority(CCircuitAI* curOwner)
 {
-	for (CCircuitAI* circuit : gameAttribute->GetCircuits()) {
+	for (auto& kv : gameAttribute->GetCircuits()) {
+		CCircuitAI* circuit = kv.second;
 		if (circuit->IsInitialized() && (circuit != curOwner)) {
 			map = circuit->GetMap();
 			scheduler = circuit->GetScheduler();
@@ -650,7 +651,7 @@ void CTerrainData::DelegateAuthority(CCircuitAI* curOwner)
 
 void CTerrainData::EnqueueUpdate()
 {
-	SCOPED_TIME(*gameAttribute->GetCircuits().begin(), __PRETTY_FUNCTION__);
+	SCOPED_TIME(gameAttribute->GetCircuits().begin()->second, __PRETTY_FUNCTION__);
 	if (isUpdating) {
 		return;
 	}
@@ -939,7 +940,8 @@ void CTerrainData::ScheduleUsersUpdate()
 {
 	aiToUpdate = 0;
 	const int interval = gameAttribute->GetCircuits().size();
-	for (CCircuitAI* circuit : gameAttribute->GetCircuits()) {
+	for (auto& kv : gameAttribute->GetCircuits()) {
+		CCircuitAI* circuit = kv.second;
 		if (circuit->IsInitialized()) {
 			// Chain update: CTerrainManager -> CBuilderManager -> CPathFinder
 			auto task = std::make_shared<CGameTask>(&CTerrainManager::UpdateAreaUsers,

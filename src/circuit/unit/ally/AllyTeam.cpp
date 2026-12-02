@@ -369,7 +369,8 @@ CAllyTeam::SClusterTeam CAllyTeam::GetClusterTeam(int clusterId)
 
 void CAllyTeam::DelegateAuthority(CCircuitAI* curOwner)
 {
-	for (CCircuitAI* circuit : curOwner->GetGameAttribute()->GetCircuits()) {
+	for (auto& kv : curOwner->GetGameAttribute()->GetCircuits()) {
+		CCircuitAI* circuit = kv.second;
 		if (circuit->IsInitialized() && (circuit != curOwner) && (circuit->GetAllyTeamId() == curOwner->GetAllyTeamId())) {
 			this->circuit = circuit;
 			mapManager->SetAuthority(circuit);

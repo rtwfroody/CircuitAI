@@ -36,11 +36,21 @@ void CGameAttribute::SetGameEnd(bool value)
 	}
 
 	if (value) {
-		for (CCircuitAI* circuit : circuits) {
-			circuit->NotifyGameEnd();
+		for (auto& kv : circuits) {
+			kv.second->NotifyGameEnd();
 		}
 	}
 	isGameEnd = value;
+}
+
+void CGameAttribute::RegisterAI(CCircuitAI* circuit)
+{
+	circuits[circuit->GetSkirmishAIId()] = circuit;
+}
+
+void CGameAttribute::UnregisterAI(CCircuitAI* circuit)
+{
+	circuits.erase(circuit->GetSkirmishAIId());
 }
 
 } // namespace circuit

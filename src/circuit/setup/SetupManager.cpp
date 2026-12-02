@@ -557,7 +557,8 @@ void CSetupManager::CalcLanePos()
 {
 	std::vector<std::pair<int, AIFloat3>> points;
 	AIFloat3 midPos = ZeroVector;
-	for (CCircuitAI* ai : circuit->GetGameAttribute()->GetCircuits()) {
+	for (auto& kv : circuit->GetGameAttribute()->GetCircuits()) {
+		CCircuitAI* ai = kv.second;
 		if (ai->IsInitialized() && (ai->GetAllyTeamId() == circuit->GetAllyTeamId())) {
 			const AIFloat3& pos = ai->GetSetupManager()->GetBasePos();
 			points.push_back(std::make_pair(ai->GetSkirmishAIId(), pos));
