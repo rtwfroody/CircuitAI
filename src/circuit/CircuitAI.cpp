@@ -731,7 +731,6 @@ int CCircuitAI::Update(int frame)
 		CCircuitUnit* unit = *garbage.begin();
 		UnitDestroyed(unit, nullptr);
 		UnregisterTeamUnit(unit);
-		garbage.erase(unit);  // NOTE: UnregisterTeamUnit may erase unit
 	}
 
 	for (const ICoreUnit::Id eId : allyTeam->GetEnemyGarbage()) {
@@ -1273,6 +1272,7 @@ CCircuitUnit* CCircuitAI::RegisterTeamUnit(ICoreUnit::Id unitId, Unit* u)
 void CCircuitAI::UnregisterTeamUnit(CCircuitUnit* unit)
 {
 	teamUnits.erase(unit->GetId());
+	garbage.erase(unit);
 	unit->GetCircuitDef()->Dec();
 
 	(unit->GetTask() == nullptr) ? DeleteTeamUnit(unit) : unit->Dead();
