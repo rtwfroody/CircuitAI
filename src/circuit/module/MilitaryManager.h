@@ -41,7 +41,7 @@ public:
 	virtual int UnitDamaged(CCircuitUnit* unit, CEnemyInfo* attacker) override;
 	virtual int UnitDestroyed(CCircuitUnit* unit, CEnemyInfo* attacker) override;
 
-	const std::set<IFighterTask*>& GetTasks(IFighterTask::FightType type) const {
+	const std::set<IFighterTask*, cmp_id>& GetTasks(IFighterTask::FightType type) const {
 		return fightTasks[static_cast<IFighterTask::FT>(type)];
 	}
 
@@ -119,7 +119,7 @@ private:
 	EHandlers damagedHandler;
 	EHandlers destroyedHandler;
 
-	std::vector<std::set<IFighterTask*>> fightTasks;
+	std::vector<std::set<IFighterTask*, cmp_id>> fightTasks;
 	std::vector<IUnitTask*> fightUpdates;  // owner
 	unsigned int fightIterator;
 

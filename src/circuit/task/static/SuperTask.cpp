@@ -86,13 +86,13 @@ void CSuperTask::Update()
 	const float sqAoe = SQUARE(cdef->GetAoe() * 1.25f);
 	float cost = 0.f;
 	int groupIdx = -1;
-	const std::array<const std::set<IFighterTask*>*, 3> avoidTasks = {  // NOTE: ISquadTask only
+	const std::array<const std::set<IFighterTask*, cmp_id>*, 3> avoidTasks = {  // NOTE: ISquadTask only
 		&militaryMgr->GetTasks(IFighterTask::FightType::ATTACK),
 		&militaryMgr->GetTasks(IFighterTask::FightType::AH),
 		&militaryMgr->GetTasks(IFighterTask::FightType::AA),
 	};
 	auto isAllySafe = [&avoidTasks, frame, sqAoe, inflMap](const AIFloat3& pos) {
-		for (const std::set<IFighterTask*>* tasks : avoidTasks) {
+		for (const std::set<IFighterTask*, cmp_id>* tasks : avoidTasks) {
 			for (const IFighterTask* task : *tasks) {
 				const AIFloat3& leaderPos = static_cast<const ISquadTask*>(task)->GetLeaderPos(frame);
 				if (leaderPos.SqDistance2D(pos) < sqAoe) {

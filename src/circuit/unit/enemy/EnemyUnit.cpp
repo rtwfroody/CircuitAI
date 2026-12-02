@@ -143,6 +143,16 @@ CEnemyInfo::~CEnemyInfo()
 	}
 }
 
+void CEnemyInfo::BindTask(IFighterTask* task)
+{
+	tasks.insert(task);
+}
+
+void CEnemyInfo::UnbindTask(IFighterTask* task)
+{
+	tasks.erase(task);
+}
+
 CEnemyFake::CEnemyFake(CCircuitDef* cdef, const AIFloat3& pos, int timeout)
 		: CEnemyUnit(cdef, pos)
 		, timeout(timeout)

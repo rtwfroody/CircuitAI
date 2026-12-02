@@ -910,7 +910,7 @@ IBuilderTask* CEconomyManager::UpdateFactoryTasks(const AIFloat3& position, CCir
 	CFactoryManager* factoryMgr = circuit->GetFactoryManager();
 	CMilitaryManager* militaryMgr = circuit->GetMilitaryManager();
 	CCircuitDef* airpadDef = factoryMgr->GetAirpadDef();
-	const std::set<IBuilderTask*> &factoryTasks = builderMgr->GetTasks(IBuilderTask::BuildType::FACTORY);
+	const std::set<IBuilderTask*, cmp_id> &factoryTasks = builderMgr->GetTasks(IBuilderTask::BuildType::FACTORY);
 	const unsigned airpadFactor = SQUARE((airpadDef->GetCount() + factoryTasks.size()) * 4);
 	const int frame = circuit->GetLastFrame();
 	if (airpadDef->IsAvailable(frame) &&

@@ -68,6 +68,7 @@ public:
 	Type GetType() const { return type; }
 	ITaskManager* GetManager() const { return manager; }
 
+	int GetId() const { return id; }
 	int GetLastTouched() const { return lastTouched; }
 	int GetTimeout() const { return timeout; }
 
@@ -86,6 +87,7 @@ protected:
 	virtual void Save(std::ostream& os) const;
 
 	ITaskManager* manager;
+	int id;  // creation order within the AI
 	std::set<CCircuitUnit*, cmp_id> units;
 	Priority priority;
 	Type type;

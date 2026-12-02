@@ -19,6 +19,7 @@ using namespace springai;
 
 IUnitTask::IUnitTask(ITaskManager* mgr, Priority priority, Type type, int timeout)
 		: manager(mgr)
+		, id(mgr->GetCircuit()->NewTaskId())
 		, priority(priority)
 		, type(type)
 		, state(State::ROAM)

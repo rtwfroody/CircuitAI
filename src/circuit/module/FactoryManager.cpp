@@ -1093,7 +1093,7 @@ void CFactoryManager::DisableFactory(CCircuitUnit* unit)
 		}
 		if (!hasBuilder) {
 			// check queued factories
-			std::set<IBuilderTask*> tasks = builderMgr->GetTasks(IBuilderTask::BuildType::FACTORY);
+			std::set<IBuilderTask*, cmp_id> tasks = builderMgr->GetTasks(IBuilderTask::BuildType::FACTORY);
 			for (IBuilderTask* task : tasks) {
 				auto it = factoryDefs.find(task->GetBuildDef()->GetId());
 				if (it != factoryDefs.end()) {

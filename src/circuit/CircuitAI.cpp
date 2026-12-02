@@ -99,6 +99,7 @@ CCircuitAI::CCircuitAI(OOAICallback* clb)
 		// NOTE: assert(lastFrame != -1): CCircuitUnit initialized with -1
 		//       and lastFrame check will misbehave until first update event.
 		, lastFrame(-2)
+		, lastTaskId(0)
 		, skirmishAIId(clb != nullptr ? clb->GetSkirmishAIId() : -1)
 		, sideId(0)
 		, callback(std::unique_ptr<COOAICallback>(new COOAICallback(clb)))

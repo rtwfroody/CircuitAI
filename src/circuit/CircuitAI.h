@@ -255,6 +255,7 @@ public:
 	CGameAttribute* GetGameAttribute() const { return gameAttribute.get(); }
 	const std::shared_ptr<CScheduler>& GetScheduler() { return scheduler; }
 	int GetLastFrame()    const { return lastFrame; }
+	int NewTaskId() { return ++lastTaskId; }
 	int GetSkirmishAIId() const { return skirmishAIId; }
 	int GetTeamId()       const { return teamId; }
 	int GetAllyTeamId()   const { return allyTeamId; }
@@ -299,6 +300,7 @@ private:
 	bool isLoadSave;
 	bool isResigned;
 	int lastFrame;
+	int lastTaskId;
 	int skirmishAIId;
 	int teamId;
 	int allyTeamId;

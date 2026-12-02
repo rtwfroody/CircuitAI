@@ -162,7 +162,7 @@ ISquadTask* ISquadTask::CheckMergeTask()
 	std::shared_ptr<CQueryLineMap> query = std::static_pointer_cast<CQueryLineMap>(
 			pathfinder->CreateLineMapQuery(leader, circuit->GetThreatMap(), frame));
 
-	const std::set<IFighterTask*>& tasks = static_cast<CMilitaryManager*>(manager)->GetTasks(fightType);
+	const std::set<IFighterTask*, cmp_id>& tasks = static_cast<CMilitaryManager*>(manager)->GetTasks(fightType);
 	for (const IFighterTask* candidate : tasks) {
 		if ((candidate == this) ||
 			(candidate->GetAttackPower() < attackPower) ||

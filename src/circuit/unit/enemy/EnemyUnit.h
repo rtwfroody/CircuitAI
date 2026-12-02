@@ -10,6 +10,7 @@
 
 #include "unit/CoreUnit.h"
 #include "unit/CircuitDef.h"
+#include "util/Defines.h"
 
 #include <set>
 
@@ -175,9 +176,9 @@ public:
 	CEnemyInfo(CEnemyUnit* data);
 	virtual ~CEnemyInfo();
 
-	void BindTask(IFighterTask* task) { tasks.insert(task); }
-	void UnbindTask(IFighterTask* task) { tasks.erase(task); }
-	const std::set<IFighterTask*>& GetTasks() const { return tasks; }
+	void BindTask(IFighterTask* task);
+	void UnbindTask(IFighterTask* task);
+	const std::set<IFighterTask*, cmp_id>& GetTasks() const { return tasks; }
 
 	ICoreUnit::Id GetId() const { return data->GetId(); }
 	springai::Unit* GetUnit() const { return data->GetUnit(); }
@@ -207,7 +208,7 @@ public:
 	CEnemyUnit* GetData() const { return data; }
 
 private:
-	std::set<IFighterTask*> tasks;
+	std::set<IFighterTask*, cmp_id> tasks;
 
 	CEnemyUnit* data;
 };

@@ -59,7 +59,7 @@ public:
 	void DelBuildPower(CCircuitUnit* unit);
 	float GetBuildPower() const { return buildPower; }
 	bool CanEnqueueTask(const unsigned mod = 8) const { return buildTasksCount < workers.size() * mod; }
-	const std::set<IBuilderTask*>& GetTasks(IBuilderTask::BuildType type) const;
+	const std::set<IBuilderTask*, cmp_id>& GetTasks(IBuilderTask::BuildType type) const;
 	void ActivateTask(IBuilderTask* task);
 
 	IBuilderTask* EnqueueTask(IBuilderTask::Priority priority,
@@ -165,7 +165,7 @@ private:
 	std::map<CAllyUnit*, IBuilderTask*, cmp_id> unfinishedUnits;
 	std::map<ICoreUnit::Id, CBRepairTask*> repairedUnits;
 	std::map<CAllyUnit*, CBReclaimTask*, cmp_id> reclaimedUnits;
-	std::vector<std::set<IBuilderTask*>> buildTasks;  // UnitDef based tasks
+	std::vector<std::set<IBuilderTask*, cmp_id>> buildTasks;  // UnitDef based tasks
 	unsigned int buildTasksCount;
 	float buildPower;
 	std::vector<IUnitTask*> buildUpdates;  // owner

@@ -170,7 +170,7 @@ CMilitaryManager::CMilitaryManager(CCircuitAI* circuit)
 	 * Defend buildings handler
 	 */
 //	auto structDamagedHandler = [this](CCircuitUnit* unit, CEnemyInfo* attacker) {
-//		const std::set<IFighterTask*>& tasks = GetTasks(IFighterTask::FightType::DEFEND);
+//		const std::set<IFighterTask*, cmp_id>& tasks = GetTasks(IFighterTask::FightType::DEFEND);
 //		if (tasks.empty()) {
 //			return;
 //		}
@@ -949,7 +949,7 @@ void CMilitaryManager::FillAttackSafePos(CCircuitUnit* unit, F3Vec& outPositions
 
 	const std::array<IFighterTask::FightType, 2> types = {IFighterTask::FightType::ATTACK, IFighterTask::FightType::DEFEND};
 	for (IFighterTask::FightType type : types) {
-		const std::set<IFighterTask*>& atkTasks = GetTasks(type);
+		const std::set<IFighterTask*, cmp_id>& atkTasks = GetTasks(type);
 		for (IFighterTask* task : atkTasks) {
 			const AIFloat3& ourPos = static_cast<ISquadTask*>(task)->GetLeaderPos(frame);
 			if (terrainMgr->CanMoveToPos(area, ourPos)) {
@@ -1003,7 +1003,7 @@ void CMilitaryManager::FillSafePos(CCircuitUnit* unit, F3Vec& outPositions)
 
 	const std::array<IFighterTask::FightType, 2> types = {IFighterTask::FightType::ATTACK, IFighterTask::FightType::DEFEND};
 	for (IFighterTask::FightType type : types) {
-		const std::set<IFighterTask*>& atkTasks = GetTasks(type);
+		const std::set<IFighterTask*, cmp_id>& atkTasks = GetTasks(type);
 		for (IFighterTask* task : atkTasks) {
 			const AIFloat3& ourPos = static_cast<ISquadTask*>(task)->GetLeaderPos(frame);
 			if (terrainMgr->CanMoveToPos(area, ourPos)) {
@@ -1184,7 +1184,7 @@ void CMilitaryManager::UpdateDefenceTasks()
 	/*
 	 * Defend expansion
 	 */
-	const std::set<IFighterTask*>& tasks = GetTasks(IFighterTask::FightType::DEFEND);
+	const std::set<IFighterTask*, cmp_id>& tasks = GetTasks(IFighterTask::FightType::DEFEND);
 	CMetalManager* mm = circuit->GetMetalManager();
 //	CEconomyManager* em = circuit->GetEconomyManager();
 //	CTerrainManager* tm = circuit->GetTerrainManager();
@@ -1349,7 +1349,7 @@ IUnitTask* CMilitaryManager::DefaultMakeTask(CCircuitUnit* unit)
 					if (cdef->IsRoleScout() && (GetTasks(IFighterTask::FightType::SCOUT).size() < maxScouts)) {
 						task = EnqueueTask(IFighterTask::FightType::SCOUT);
 					} else {
-						const std::set<IFighterTask*>& guards = GetTasks(IFighterTask::FightType::GUARD);
+						const std::set<IFighterTask*, cmp_id>& guards = GetTasks(IFighterTask::FightType::GUARD);
 						for (IFighterTask* t : guards) {
 							if (t->GetAssignees().empty()) {
 								task = t;
@@ -1369,7 +1369,7 @@ IUnitTask* CMilitaryManager::DefaultMakeTask(CCircuitUnit* unit)
 					}
 				} break;
 				case IFighterTask::FightType::DEFEND: {
-					const std::set<IFighterTask*>& guards = GetTasks(IFighterTask::FightType::GUARD);
+					const std::set<IFighterTask*, cmp_id>& guards = GetTasks(IFighterTask::FightType::GUARD);
 					for (IFighterTask* t : guards) {
 						if (t->GetAssignees().empty()) {
 							task = t;

@@ -71,9 +71,9 @@ void CSupportTask::Update()
 		return;  // Do not interrupt current action
 	}
 
-	const std::set<IFighterTask*>& tasksA = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::ATTACK);
-	const std::set<IFighterTask*>& tasksD = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::DEFEND);
-	const std::set<IFighterTask*>& tasks = tasksA.empty() ? tasksD : tasksA;
+	const std::set<IFighterTask*, cmp_id>& tasksA = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::ATTACK);
+	const std::set<IFighterTask*, cmp_id>& tasksD = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::DEFEND);
+	const std::set<IFighterTask*, cmp_id>& tasks = tasksA.empty() ? tasksD : tasksA;
 	if (tasks.empty()) {
 		Start(unit);
 		return;
@@ -139,9 +139,9 @@ void CSupportTask::ApplyPath(const CQueryPathMulti* query)
 		return;
 	}
 
-	const std::set<IFighterTask*>& tasksA = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::ATTACK);
-	const std::set<IFighterTask*>& tasksD = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::DEFEND);
-	const std::set<IFighterTask*>& tasks = tasksA.empty() ? tasksD : tasksA;
+	const std::set<IFighterTask*, cmp_id>& tasksA = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::ATTACK);
+	const std::set<IFighterTask*, cmp_id>& tasksD = static_cast<CMilitaryManager*>(manager)->GetTasks(IFighterTask::FightType::DEFEND);
+	const std::set<IFighterTask*, cmp_id>& tasks = tasksA.empty() ? tasksD : tasksA;
 	if (tasks.empty()) {
 		Start(unit);
 		return;

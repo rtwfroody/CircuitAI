@@ -520,7 +520,7 @@ void CBuilderManager::DelBuildPower(CCircuitUnit* unit)
 	circuit->GetMilitaryManager()->DelResponse(unit);
 }
 
-const std::set<IBuilderTask*>& CBuilderManager::GetTasks(IBuilderTask::BuildType type) const
+const std::set<IBuilderTask*, cmp_id>& CBuilderManager::GetTasks(IBuilderTask::BuildType type) const
 {
 	assert(type < IBuilderTask::BuildType::_SIZE_);
 	return buildTasks[static_cast<IBuilderTask::BT>(type)];
@@ -785,7 +785,7 @@ void CBuilderManager::DequeueTask(IUnitTask* task, bool done)
 			if (taskB->GetBuildType() >= IBuilderTask::BuildType::_SIZE_) {
 				break;
 			}
-			std::set<IBuilderTask*>& tasks = buildTasks[static_cast<IBuilderTask::BT>(taskB->GetBuildType())];
+			std::set<IBuilderTask*, cmp_id>& tasks = buildTasks[static_cast<IBuilderTask::BT>(taskB->GetBuildType())];
 			auto it = tasks.find(taskB);
 			if (it == tasks.end()) {
 				break;
@@ -939,7 +939,7 @@ IBuilderTask* CBuilderManager::MakeCommTask(CCircuitUnit* unit, const CQueryCost
 	const int buildDistance = std::max<int>(cdef->GetBuildDistance(), pathfinder->GetSquareSize());
 	const AIFloat3& basePos = circuit->GetSetupManager()->GetBasePos();
 	float metric = std::numeric_limits<float>::max();
-	for (const std::set<IBuilderTask*>& tasks : buildTasks) {
+	for (const std::set<IBuilderTask*, cmp_id>& tasks : buildTasks) {
 		for (const IBuilderTask* candidate : tasks) {
 			if (!candidate->CanAssignTo(unit)
 				|| (isNotReady
@@ -1046,7 +1046,7 @@ IBuilderTask* CBuilderManager::MakeBuilderTask(CCircuitUnit* unit, const CQueryC
 	const float maxThreat = threatMap->GetUnitThreat(unit);
 	const int buildDistance = std::max<int>(cdef->GetBuildDistance(), pathfinder->GetSquareSize());
 	float metric = std::numeric_limits<float>::max();
-	for (const std::set<IBuilderTask*>& tasks : buildTasks) {
+	for (const std::set<IBuilderTask*, cmp_id>& tasks : buildTasks) {
 		for (const IBuilderTask* candidate : tasks) {
 			if (!candidate->CanAssignTo(unit)
 				|| (isNotReady
@@ -1160,7 +1160,7 @@ IBuilderTask* CBuilderManager::CreateBuilderTask(const AIFloat3& position, CCirc
 		CMilitaryManager* militaryMgr = circuit->GetMilitaryManager();
 		buildDef = militaryMgr->GetBigGunDef();
 		if ((buildDef != nullptr) && (buildDef->GetCostM() < super.maxTime * metalIncome)) {
-			const std::set<IBuilderTask*>& tasks = GetTasks(IBuilderTask::BuildType::BIG_GUN);
+			const std::set<IBuilderTask*, cmp_id>& tasks = GetTasks(IBuilderTask::BuildType::BIG_GUN);
 			if (tasks.empty()) {
 				if (buildDef->IsAvailable(circuit->GetLastFrame()) && militaryMgr->IsNeedBigGun(buildDef)) {
 					AIFloat3 pos = militaryMgr->GetBigGunPos(buildDef);
@@ -1325,7 +1325,7 @@ void CBuilderManager::UpdateAreaUsers()
 		}
 	}
 
-	std::set<IBuilderTask*> removeTasks;
+	std::set<IBuilderTask*, cmp_id> removeTasks;
 	for (auto& tasks : buildTasks) {
 		for (IBuilderTask* task : tasks) {
 			CCircuitDef* cdef = task->GetBuildDef();
